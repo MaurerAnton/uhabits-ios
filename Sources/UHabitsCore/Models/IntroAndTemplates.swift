@@ -51,7 +51,7 @@ public enum IntroFlow {
         )
     ]
 
-    public static let totalSteps: Int { steps.count }
+    public static var totalSteps: Int { steps.count }
 
     public static func step(at index: Int) -> IntroStep {
         let clamped = min(max(0, index), steps.count - 1)

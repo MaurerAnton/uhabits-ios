@@ -16,6 +16,10 @@ public enum DayOfWeek: Int, CaseIterable, Codable, Sendable, Comparable {
 
     public var daysSinceSunday: Int { rawValue }
 
+    public static func < (lhs: DayOfWeek, rhs: DayOfWeek) -> Bool {
+        lhs.rawValue < rhs.rawValue
+    }
+
     /// 1-based human/legacy indexing used by Preferences.firstWeekday (Sunday=1..Saturday=7).
     public var oneBasedIndex: Int { rawValue + 1 }
 
