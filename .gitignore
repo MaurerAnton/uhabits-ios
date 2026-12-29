@@ -1,0 +1,8 @@
+build-test/
+build-ios/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+__pycache__/
+*.pyc

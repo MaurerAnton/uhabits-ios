@@ -1,0 +1,33 @@
+Loop Habit Tracker iOS - Native iOS Port
+========================================
+
+This repository is a native Swift + SwiftUI + Charts + SQLite3 + UserNotifications
+iOS port of Loop Habit Tracker (iSoron/uhabits) by Alinson S. Xavier and
+Loop Habit Tracker contributors.
+
+Upstream Repository:
+  https://github.com/iSoron/uhabits
+
+Upstream Authors & Contributors:
+  Alinson S. Xavier <git@axavier.org> and Loop Habit Tracker contributors
+
+Ported Upstream Commit:
+  82c1ff287a8ac05321bfa95b61399fa8a2d1da5b (short: 82c1ff2)
+
+Original License:
+  GNU General Public License v3.0 or later (GPL-3.0-or-later)
+
+Target License:
+  GNU General Public License v3.0 only (GPL-3.0-only)
+
+iOS Port Author:
+  Anton Maurer <280889559+MaurerAnton@users.noreply.github.com>
+  Repository: https://github.com/MaurerAnton/uhabits-ios
+
+This iOS port faithfully preserves Loop Habit Tracker's domain algorithms
+(exponential moving average score formula, streak calculation, auto-fill
+checkmark intervals with skip support, numerical fixed-point targets),
+SQLite3 Habits/Repetitions schema compatibility and migrations 9 through 26,
+CSV/ZIP and LoopDB/Rewire/Tickmate/HabitBull importers and exporters,
+command pattern with undo support, SwiftUI visual charts (ring, line, heatmap,
+bar, streak, frequency bubble), local reminders, and themes in native Swift.

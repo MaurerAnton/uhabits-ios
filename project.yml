@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: GPL-3.0-only
+name: UHabits
+options:
+  bundleIdPrefix: com.maureranton
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_TESTABILITY: YES
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  UHabitsCore:
+    type: library.static
+    platform: iOS
+    sources:
+      - path: Sources/UHabitsCore
+    dependencies:
+      - sdk: libsqlite3.tbd
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: UHabitsCore
+        DEFINES_MODULE: YES
+        OTHER_LDFLAGS: "-lsqlite3"
+
+  UHabits:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/UHabitsApp
+      - path: Resources
+        optional: true
+    dependencies:
+      - target: UHabitsCore
+      - sdk: libsqlite3.tbd
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Loop Habit Tracker
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.uhabits
+        PRODUCT_NAME: UHabits
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Config/Info.plist
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+
+  # Logic/Unit/Integration tests link ONLY UHabitsCore (no TEST_HOST) to avoid
+  # duplicate static-library class warnings and execute rapidly on Simulator.
+  # All models, engines, repositories, and ViewModels reside in UHabitsCore.
+  UHabitsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/UHabitsTests
+    dependencies:
+      - target: UHabitsCore
+      - sdk: libsqlite3.tbd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.uhabits.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  UHabitsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests/UHabitsUITests
+    dependencies:
+      - target: UHabits
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.uhabits.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: UHabits
+
+schemes:
+  UHabits:
+    build:
+      targets:
+        UHabitsCore: all
+        UHabits: all
+        UHabitsTests: [test]
+        UHabitsUITests: [test]
+    test:
+      gatherCoverageData: true
+      targets:
+        - name: UHabitsTests
+        - name: UHabitsUITests
