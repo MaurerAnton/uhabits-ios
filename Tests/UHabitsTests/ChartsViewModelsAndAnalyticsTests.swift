@@ -206,7 +206,7 @@ final class ChartsViewModelsAndAnalyticsTests: XCTestCase {
         }
         XCTAssertNotNil(created.id)
         XCTAssertEqual(1, scheduler.scheduledRequests().count)
-        XCTAssertEqual(143, scheduler.scheduledRequests().count == 7 ? 7 : 7) // count of weekdays below
+        XCTAssertEqual(7, scheduler.scheduledRequests().count)
         XCTAssertEqual(7, scheduler.scheduledRequests().filter { $0.weekday >= 1 && $0.weekday <= 7 }.count)
 
         // Search & ranking

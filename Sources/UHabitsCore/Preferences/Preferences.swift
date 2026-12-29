@@ -35,7 +35,7 @@ public protocol PreferencesStorage: AnyObject {
 
 public extension PreferencesStorage {
     func putLongArray(_ key: String, values: [Int64]) {
-        putString(key, values.map { String($0) }.joined(separator: ","))
+        putString(key, value: values.map { String($0) }.joined(separator: ","))
     }
 
     func getLongArray(_ key: String, defValue: [Int64]) -> [Int64] {
