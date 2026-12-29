@@ -117,7 +117,7 @@ final class AppStateAndViewModelsTests: XCTestCase {
         XCTAssertNotNil(exp)
         let audit = settingsVM.runDatabaseAudit()
         XCTAssertEqual(true, audit?.isClean)
-        settingsVM.resyncAllReminders()
+        _ = settingsVM.resyncAllReminders()
         let snap = settingsVM.buildWidgetSnapshot(today: today)
         XCTAssertEqual(1, snap.habitsWidget.count)
 
@@ -129,7 +129,7 @@ final class AppStateAndViewModelsTests: XCTestCase {
     func testQuickActionsCelebrationConfettiAndDiagnostics() {
         let fixtures = HabitFixtures(modelFactory: appState.modelFactory, habitList: appState.habitList)
         let med = fixtures.createLongHabit()
-        let walk = fixtures.createNumericalHabit()
+        _ = fixtures.createNumericalHabit()
         XCTAssertEqual(2, appState.habitList.size())
 
         let shortcuts = QuickActionRegistry.dynamicToggleShortcuts(habitList: appState.habitList, limit: 4)

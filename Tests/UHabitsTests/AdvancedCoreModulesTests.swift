@@ -40,11 +40,11 @@ final class AdvancedCoreModulesTests: XCTestCase {
         XCTAssertEqual(["Meditate", "Run", "Reading"], parsed.habitNames)
         XCTAssertEqual(2, parsed.rowCount)
         XCTAssertEqual(1, parsed.parseWarnings.count)
-        XCTAssertEqual(.yesManual, MultiHabitMatrixParser.decodeEntryToken("YES_MANUAL"))
-        XCTAssertEqual(.yesAuto, MultiHabitMatrixParser.decodeEntryToken("YES_AUTO"))
-        XCTAssertEqual(.skip, MultiHabitMatrixParser.decodeEntryToken("SKIP"))
-        XCTAssertEqual(.no, MultiHabitMatrixParser.decodeEntryToken("NO"))
-        XCTAssertEqual(.unknown, MultiHabitMatrixParser.decodeEntryToken("UNKNOWN"))
+        XCTAssertEqual(Entry.yesManual, MultiHabitMatrixParser.decodeEntryToken("YES_MANUAL"))
+        XCTAssertEqual(Entry.yesAuto, MultiHabitMatrixParser.decodeEntryToken("YES_AUTO"))
+        XCTAssertEqual(Entry.skip, MultiHabitMatrixParser.decodeEntryToken("SKIP"))
+        XCTAssertEqual(Entry.no, MultiHabitMatrixParser.decodeEntryToken("NO"))
+        XCTAssertEqual(Entry.unknown, MultiHabitMatrixParser.decodeEntryToken("UNKNOWN"))
         XCTAssertEqual(2500, MultiHabitMatrixParser.decodeEntryToken("2500"))
 
         let singleCSV = """
@@ -74,7 +74,7 @@ final class AdvancedCoreModulesTests: XCTestCase {
 
         let batch = SQLiteBatchRepository(database: db)
         let habitRepo = HabitRepository(db: db)
-        var h = HabitData(name: "Water", freqNum: 1, freqDen: 1, color: 9, unit: "L", type: 1, targetValue: 2.0, uuid: "water-1")
+        var h = HabitData(name: "Water", freqNum: 1, freqDen: 1, color: 9, type: 1, targetValue: 2.0, unit: "L", uuid: "water-1")
         h.reminderHour = 9
         h.reminderMin = 0
         h.reminderDays = 127
@@ -119,7 +119,6 @@ final class AdvancedCoreModulesTests: XCTestCase {
     }
 
     func testCanonicalBackupConversionAcrossFormats() throws {
-        let runner = CommandRunner()
         _ = SyntheticDatasetGenerator.populate(
             habitList: habitList,
             modelFactory: modelFactory,
