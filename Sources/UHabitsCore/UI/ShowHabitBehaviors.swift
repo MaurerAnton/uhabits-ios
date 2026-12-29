@@ -170,7 +170,7 @@ public final class ShowHabitMenuPresenter {
 
     /// Exact port of `onRandomize`: populates 5 years of synthetic data using Box-Muller Gaussians.
     public func onRandomize(seed: UInt64? = nil) {
-        var rng: GaussianRNG = seed.map { SeededGaussianRNG(seed: $0) } ?? SystemGaussianRNG()
+        let rng: GaussianRNG = seed.map { SeededGaussianRNG(seed: $0) } ?? SystemGaussianRNG()
         habit.originalEntries.clear()
         let today = DateContext.getToday()
         var strength = 50.0

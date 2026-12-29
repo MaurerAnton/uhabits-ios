@@ -237,7 +237,7 @@ public final class MainListViewModel {
         h.targetValue = type == .numerical ? targetValue : 0.0
         h.reminder = reminder
         commandRunner.run(CreateHabitCommand(modelFactory: modelFactory, habitList: habitList, habit: h))
-        if let rem = reminder {
+        if reminder != nil {
             reminderScheduler.scheduleReminder(for: h)
         }
         return h
@@ -271,7 +271,7 @@ public final class MainListViewModel {
         modified.targetValue = type == .numerical ? targetValue : 0.0
         modified.reminder = reminder
         commandRunner.run(EditHabitCommand(habitList: habitList, habitId: id, modified: modified))
-        if let rem = reminder {
+        if reminder != nil {
             reminderScheduler.scheduleReminder(for: habit)
         } else {
             reminderScheduler.unScheduleReminder(for: habit)

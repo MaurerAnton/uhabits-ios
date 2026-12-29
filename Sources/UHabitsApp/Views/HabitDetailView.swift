@@ -312,7 +312,6 @@ struct HabitDetailView: View {
 
     private func streakCard(state s: ShowHabitState, theme t: ThemeTokens) -> some View {
         let streaks = Array(s.streaks.bestStreaks.prefix(8))
-        let maxLen = max(1, streaks.map { $0.length }.max() ?? 1)
         return VStack(alignment: .leading, spacing: 10) {
             Text("Best Streaks")
                 .font(.headline)

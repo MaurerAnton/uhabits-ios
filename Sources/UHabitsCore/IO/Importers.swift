@@ -72,7 +72,7 @@ public final class HabitBullCSVImporter: AbstractImporter {
             let category = cols[2].trimmingCharacters(in: .whitespacesAndNewlines)
             guard let date = parseDate(cols[3]) else { continue }
 
-            var habit = map[name]
+            let habit = map[name]
             if habit == nil {
                 let h = modelFactory.buildHabit()
                 h.name = name

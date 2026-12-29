@@ -146,7 +146,7 @@ public enum ConfettiGenerator {
         guard state.isActive, state.particleCount > 0, !state.colorIndices.isEmpty else {
             return []
         }
-        var rng = SeededGaussianRNG(seed: seed)
+        let rng = SeededGaussianRNG(seed: seed)
         var particles: [ConfettiParticle] = []
         particles.reserveCapacity(state.particleCount)
         for i in 0..<state.particleCount {

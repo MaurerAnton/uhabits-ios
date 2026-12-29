@@ -326,7 +326,7 @@ public enum SyntheticDatasetGenerator {
         seed: UInt64 = 2025,
         today: LocalDate = DateContext.getToday()
     ) -> [Habit] {
-        var rng = SeededGaussianRNG(seed: seed)
+        let rng = SeededGaussianRNG(seed: seed)
         var created: [Habit] = []
         let colors = PaletteColor.count
 

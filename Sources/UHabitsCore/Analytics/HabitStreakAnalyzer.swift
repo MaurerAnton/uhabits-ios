@@ -97,7 +97,6 @@ public struct HabitStreakAnalyzer: Sendable {
         today: LocalDate = DateContext.getToday()
     ) -> MonthlyStreakComparison {
         let currStart = today.startOfMonth()
-        let currLen = today.day
         let prevEnd = currStart.minus(1)
         let prevStart = prevEnd.startOfMonth()
         let prevLen = prevEnd.day

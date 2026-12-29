@@ -105,7 +105,7 @@ public enum HabitParsingUtils {
             case "mon", "monday", "mo", "m": flags[1] = true
             case "tue", "tues", "tuesday", "tu", "t": flags[2] = true
             case "wed", "wednesday", "we", "w": flags[3] = true
-            case "thu", "thur", "thurs", "thursday", "th", "th": flags[4] = true
+            case "thu", "thur", "thurs", "thursday", "th": flags[4] = true
             case "fri", "friday", "fr", "f": flags[5] = true
             case "sat", "saturday", "sa": flags[6] = true
             default: break

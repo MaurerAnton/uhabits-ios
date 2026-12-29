@@ -231,7 +231,7 @@ public final class ListHabitsBehavior {
     }
 
     public func onEditFinished(createdHabit: Habit?) {
-        if let habit = createdHabit, let rem = habit.reminder {
+        if let habit = createdHabit, habit.reminder != nil {
             reminderScheduler?.scheduleReminder(for: habit)
         }
         screen.refresh()
