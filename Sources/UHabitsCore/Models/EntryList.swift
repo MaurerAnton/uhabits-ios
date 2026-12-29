@@ -311,7 +311,7 @@ public extension Array where Element == Entry {
                 if entry.value == Entry.skip {
                     return Entry(date: entry.date, value: 0)
                 } else {
-                    return Entry(date: entry.date, value: max(0, entry.value))
+                    return Entry(date: entry.date, value: Swift.max(0, entry.value))
                 }
             } else {
                 return Entry(date: entry.date, value: entry.value == Entry.yesManual ? 1000 : 0)

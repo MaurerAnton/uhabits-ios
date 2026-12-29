@@ -153,10 +153,10 @@ public class MemoryHabitList: HabitList {
         set {
             lock.lock()
             storedPrimaryOrder = newValue
-            let all = allHabitsLocked()
+            var all = allHabitsLocked()
             let sec = storedSecondaryOrder
             lock.unlock()
-            resortArray(&all, primary: newValue, secondary: sec)
+            MemoryHabitList.resortArray(&all, primary: newValue, secondary: sec)
             lock.lock()
             list = all
             lock.unlock()
@@ -177,7 +177,7 @@ public class MemoryHabitList: HabitList {
             let prim = storedPrimaryOrder
             lock.unlock()
             var sorted = all
-            resortArray(&sorted, primary: prim, secondary: newValue)
+            MemoryHabitList.resortArray(&sorted, primary: prim, secondary: newValue)
             lock.lock()
             list = sorted
             lock.unlock()
@@ -328,7 +328,7 @@ public class MemoryHabitList: HabitList {
     private func resortLocked() {
         let p = storedPrimaryOrder
         let s = storedSecondaryOrder
-        resortArray(&list, primary: p, secondary: s)
+        MemoryHabitList.resortArray(&list, primary: p, secondary: s)
         observable.notifyListeners()
     }
 
@@ -344,7 +344,7 @@ public class MemoryHabitList: HabitList {
         resortLocked()
     }
 
-    private func resortArray(_ arr: inout [Habit], primary: HabitOrder, secondary: HabitOrder) {
+    private static func resortArray(_ arr: inout [Habit], primary: HabitOrder, secondary: HabitOrder) {
         arr.sort { h1, h2 in
             let catCmp = MemoryHabitList.categoryCompare(h1, h2)
             if catCmp != 0 { return catCmp < 0 }

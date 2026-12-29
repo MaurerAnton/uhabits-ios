@@ -226,7 +226,7 @@ public struct JSONArchiveCodec: Sendable {
                 position: h.position,
                 reminderHour: h.reminder?.hour,
                 reminderMin: h.reminder?.minute,
-                reminderDays: h.reminder?.days.toInteger(),
+                reminderDays: h.reminder?.days.toInteger() ?? 0,
                 entries: entries
             )
         }

@@ -358,7 +358,7 @@ public final class RewireDBImporter: AbstractImporter {
     }
 
     private func createReminder(db: SQLiteDatabase, habit: Habit, rewireHabitId: Int) {
-        let reminderOpt: Reminder? = try? db.querySingle(
+        let rawOpt = try? db.querySingle(
             "SELECT time, active_days FROM reminders WHERE habit_id=? LIMIT 1",
             bind: [.int(Int64(rewireHabitId))]
         ) { row -> Reminder? in
@@ -376,6 +376,7 @@ public final class RewireDBImporter: AbstractImporter {
             let minute = rewireReminder % 60
             return Reminder(hour: hour, minute: minute, days: WeekdayList(reminderDays))
         }
+        let reminderOpt: Reminder? = rawOpt ?? nil
         if let reminder = reminderOpt {
             habit.reminder = reminder
             habitList.update(habit)
